@@ -6,6 +6,8 @@ import '../widgets/task_count_by_status_card.dart';
 class ProgressTaskScreen extends StatefulWidget {
   const ProgressTaskScreen({super.key});
 
+  static const String name = '/ProgressTaskScreen';
+
   @override
   State<ProgressTaskScreen> createState() => _ProgressTaskScreenState();
 }

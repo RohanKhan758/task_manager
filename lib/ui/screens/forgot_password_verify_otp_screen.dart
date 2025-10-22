@@ -1,13 +1,15 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:task_manager/ui/screens/login_screen.dart';
-import 'package:task_manager/ui/screens/reset_password_screen.dart';
-import 'package:task_manager/ui/screens/sign_up_screen.dart';
 import 'package:task_manager/ui/widgets/screen_background.dart';
+
+import 'login_screen.dart';
+import 'reset_password_screen.dart';
 
 class ForgotPasswordVerifyOtpScreen extends StatefulWidget {
   const ForgotPasswordVerifyOtpScreen({super.key});
+
+  static const String name = '/forgot-password-otp';
 
   @override
   State<ForgotPasswordVerifyOtpScreen> createState() =>
@@ -38,10 +40,11 @@ class _ForgotPasswordVerifyOtpScreenState
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'A 6 digit verification pin has been send to your email address',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyLarge?.copyWith(color: Colors.grey),
+                    'A 6-digit verification pin has been sent to your email address.',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
                   PinCodeTextField(
@@ -51,36 +54,43 @@ class _ForgotPasswordVerifyOtpScreenState
                     keyboardType: TextInputType.number,
                     pinTheme: PinTheme(
                       shape: PinCodeFieldShape.box,
-                      borderRadius: BorderRadius.circular(5),
+                      borderRadius: BorderRadius.circular(8),
                       fieldHeight: 50,
                       fieldWidth: 40,
                       activeFillColor: Colors.white,
+                      inactiveFillColor: Colors.white,
+                      selectedFillColor: Colors.white,
+                      activeColor: Colors.transparent,
+                      inactiveColor: Colors.transparent,
+                      selectedColor: Colors.green,
+                      borderWidth: 1,
                     ),
-                    animationDuration: Duration(milliseconds: 300),
+                    enableActiveFill: true,
+                    animationDuration: const Duration(milliseconds: 300),
                     backgroundColor: Colors.transparent,
                     controller: _otpTEController,
                     appContext: context,
                   ),
                   const SizedBox(height: 16),
                   FilledButton(
-                    onPressed:_onTapVerifyButton,
-                    child: Text('Verify'),
+                    onPressed: _onTapVerifyButton,
+                    child: const Text('Verify'),
                   ),
                   const SizedBox(height: 36),
                   Center(
                     child: RichText(
                       text: TextSpan(
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.w600,
                         ),
-                        text: "Already Have an account?",
+                        text: 'Already have an account?',
                         children: [
                           TextSpan(
-                            text: 'sing in',
-                            style: TextStyle(color: Colors.green),
+                            text: ' sign in',
+                            style: const TextStyle(color: Colors.green),
                             recognizer: TapGestureRecognizer()
-                              ..onTap = _onTapSignUpButton,
+                              ..onTap = _onTapSignInButton,
                           ),
                         ],
                       ),
@@ -95,22 +105,29 @@ class _ForgotPasswordVerifyOtpScreenState
     );
   }
 
-  void _onTapSignUpButton() {
-    Navigator.pushAndRemoveUntil(
+  void _onTapSignInButton() {
+
+    Navigator.pushNamedAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (context) => LoginScreen()),
-      (protected) => false,
+      LoginScreen.name,
+          (route) => false,
     );
   }
 
   void _onTapVerifyButton() {
-    Navigator.pushAndRemoveUntil(
+
+    if (_otpTEController.text.trim().length != 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter the 6-digit code')),
+      );
+      return;
+    }
+    Navigator.pushNamedAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (context) => ResetPasswordScreen()),
-          (protected) => false,
+      ResetPasswordScreen.name,
+          (route) => false,
     );
   }
-
 
   @override
   void dispose() {

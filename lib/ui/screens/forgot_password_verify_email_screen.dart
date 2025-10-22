@@ -1,12 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:task_manager/ui/screens/sign_up_screen.dart';
 import 'package:task_manager/ui/widgets/screen_background.dart';
-
 import 'forgot_password_verify_otp_screen.dart';
+import 'login_screen.dart';
 
 class ForgotPasswordVerifyEmailScreen extends StatefulWidget {
   const ForgotPasswordVerifyEmailScreen({super.key});
+
+  static const String name = '/forgot-password-email';
 
   @override
   State<ForgotPasswordVerifyEmailScreen> createState() =>
@@ -37,34 +38,35 @@ class _ForgotPasswordVerifyEmailScreenState
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'A 6 digit verification pin will send to your email address',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyLarge?.copyWith(color: Colors.grey),
+                    'A 6-digit verification pin will be sent to your email address.',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _emailTEController,
-                    decoration: InputDecoration(hintText: 'Email'),
+                    decoration: const InputDecoration(hintText: 'Email'),
                   ),
                   const SizedBox(height: 16),
                   FilledButton(
                     onPressed: _onTapNextButton,
-                    child: Icon(Icons.arrow_circle_right_outlined),
+                    child: const Icon(Icons.arrow_circle_right_outlined),
                   ),
                   const SizedBox(height: 36),
                   Center(
                     child: RichText(
                       text: TextSpan(
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.w600,
                         ),
-                        text: "Have account?",
+                        text: 'Have an account?',
                         children: [
                           TextSpan(
-                            text: 'sing in',
-                            style: TextStyle(color: Colors.green),
+                            text: ' sign in',
+                            style: const TextStyle(color: Colors.green),
                             recognizer: TapGestureRecognizer()
                               ..onTap = _onTapLoginButton,
                           ),
@@ -82,14 +84,12 @@ class _ForgotPasswordVerifyEmailScreenState
   }
 
   void _onTapLoginButton() {
-    Navigator.pop(context);
+    // Using named route for consistency
+    Navigator.pushReplacementNamed(context, LoginScreen.name);
   }
 
   void _onTapNextButton() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => ForgotPasswordVerifyOtpScreen()),
-    );
+    Navigator.pushNamed(context, ForgotPasswordVerifyOtpScreen.name);
   }
 
   @override

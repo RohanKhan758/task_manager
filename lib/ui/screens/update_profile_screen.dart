@@ -10,9 +10,7 @@ import '../widgets/photo_picker_field.dart';
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});
 
-
-
-
+  static const String name = '/UpdateProfile';
 
   @override
   State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
@@ -34,9 +32,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: TMAppBar(
-        fromUpdateProfile: true,
-      ),
+      appBar: TMAppBar(fromUpdateProfile: true),
       body: ScreenBackground(
         child: SingleChildScrollView(
           child: Padding(
@@ -54,7 +50,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       style: TextTheme.of(context).titleLarge,
                     ),
                     const SizedBox(height: 24),
-                    PhotoPickerField(onTap: _pickImage, selectedPhoto: _selectedImage,),
+                    PhotoPickerField(
+                      onTap: _pickImage,
+                      selectedPhoto: _selectedImage,
+                    ),
                     const SizedBox(height: 8),
                     TextFormField(
                       controller: _emailTEController,

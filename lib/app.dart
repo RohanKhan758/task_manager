@@ -1,5 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/screens/add_new_task_screen.dart';
+import 'package:task_manager/ui/screens/forgot_password_verify_email_screen.dart';
+import 'package:task_manager/ui/screens/forgot_password_verify_otp_screen.dart';
+import 'package:task_manager/ui/screens/login_screen.dart';
+import 'package:task_manager/ui/screens/main_nav_bar_holder_screen.dart';
+import 'package:task_manager/ui/screens/new_task_screen.dart';
+import 'package:task_manager/ui/screens/progress_task_screen.dart';
+import 'package:task_manager/ui/screens/reset_password_screen.dart';
+import 'package:task_manager/ui/screens/sign_up_screen.dart';
 import 'package:task_manager/ui/screens/splash_screen.dart';
+import 'package:task_manager/ui/screens/update_profile_screen.dart';
 
 class TaskManagerApp extends StatelessWidget {
   const TaskManagerApp({super.key});
@@ -36,7 +46,20 @@ class TaskManagerApp extends StatelessWidget {
           ),
         ),
       ),
-      home: SplashScreen(),
+      initialRoute: SplashScreen.name,
+      routes: {
+        SplashScreen.name: (_) => SplashScreen(),
+        LoginScreen.name: (_)=> LoginScreen(),
+        SignUpScreen.name: (_)=> SignUpScreen(),
+        MainNavBarHolderScreen.name: (_)=> MainNavBarHolderScreen(),
+        UpdateProfileScreen.name: (_)=> UpdateProfileScreen(),
+        AddNewTaskScreen.name: (_)=> AddNewTaskScreen(),
+        ForgotPasswordVerifyEmailScreen.name: (_) => ForgotPasswordVerifyEmailScreen(),
+        ForgotPasswordVerifyOtpScreen.name: (_) => ForgotPasswordVerifyOtpScreen(),
+        NewTaskScreen.name:(_) => NewTaskScreen(),
+        ProgressTaskScreen.name: (_) => ProgressTaskScreen(),
+        ResetPasswordScreen.name: (_) => ResetPasswordScreen(),
+      },
     );
   }
 }
